@@ -1,13 +1,18 @@
-import { useState } from "react";
 import { useShowSearch, useDebouncedValue } from "../hooks";
 import { ShowList } from "../components";
+import { useSearchParams } from "react-router-dom";
 
 export const SearchPage = () => {
-  const [query, setQuery] = useState("");
-  const debouncedQuery = useDebouncedValue(query, 300);
+  const [searchParams, setSearchParams] = useSearchParams("");
+  const query = searchParams.get("q") ?? "";
+  const debouncedQuery = useDebouncedValue(query, 500);
   const { data, isLoading, isError, error } = useShowSearch(debouncedQuery);
   const shouldRenderList = data && data.length > 0;
   const shouldRenderEmptyState = data && data.length === 0;
+
+  const setQuery = (value: string): void => {
+    setSearchParams(value ? { q: value } : {});
+  };
 
   return (
     <section aria-labelledby="search-title">

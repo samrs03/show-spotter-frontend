@@ -1,19 +1,46 @@
 import { z } from "zod";
 
-const ShowSchema = z.object({
+const ImageSchema = z
+  .object({
+    medium: z.string(),
+    original: z.string(),
+  })
+  .nullable();
+
+const RatingSchema = z.object({
+  average: z.number().nullable(),
+});
+
+const ScheduleSchema = z.object({
+  time: z.string(),
+  days: z.array(z.string()),
+});
+
+const NetworkSchema = z
+  .object({
+    id: z.number(),
+    name: z.string(),
+    country: z
+      .object({
+        name: z.string(),
+        code: z.string(),
+      })
+      .nullable(),
+  })
+  .nullable();
+
+export const ShowSchema = z.object({
   id: z.number(),
   name: z.string(),
   summary: z.string().nullable(),
   genres: z.array(z.string()),
-  rating: z.object({
-    average: z.number().nullable(),
-  }),
-  image: z
-    .object({
-      medium: z.string(),
-      original: z.string(),
-    })
-    .nullable(),
+  rating: RatingSchema,
+  image: ImageSchema,
+  schedule: ScheduleSchema,
+  network: NetworkSchema,
+  premiered: z.string().nullable(),
+  ended: z.string().nullable(),
+  status: z.string(),
 });
 
 export const ShowSearchResultSchema = z.object({
