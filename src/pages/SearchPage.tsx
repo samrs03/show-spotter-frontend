@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { useShowSearch } from "../hooks/useShowSearch";
-import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import { useShowSearch, useDebouncedValue } from "../hooks";
+import { ShowList } from "../components";
 
 const SearchPage = () => {
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebouncedValue(query, 300);
   const { data, isLoading, isError, error } = useShowSearch(debouncedQuery);
+  const shouldRenderList = data && data.length > 0;
+  const shouldRenderEmptyState = data && data.length === 0;
 
   return (
     <section aria-labelledby="search-title">
@@ -37,21 +39,14 @@ const SearchPage = () => {
         </p>
       )}
 
-      {data && data.length > 0 && (
-        <article aria-label="Search results">
+      {shouldRenderList && (
+        <section aria-label="Search results">
           <h2 className="sr-only">Results</h2>
-          <ul className="space-y-2">
-            {data.map((result) => (
-              <li key={result.show.id}>
-                {result.show.name} - Rating:{" "}
-                {result.show.rating.average ?? "N/A"}
-              </li>
-            ))}
-          </ul>
-        </article>
+          <ShowList results={data} />
+        </section>
       )}
 
-      {data && data.length === 0 && <p aria-live="polite">No results found</p>}
+      {shouldRenderEmptyState && <p aria-live="polite">No results found</p>}
     </section>
   );
 };
