@@ -1,5 +1,5 @@
 import { useShowSearch, useDebouncedValue } from "../hooks";
-import { ShowList } from "../components";
+import { Pagination, ShowList } from "../components";
 import { useSearchParams } from "react-router-dom";
 
 export const SearchPage = () => {
@@ -44,14 +44,22 @@ export const SearchPage = () => {
         </p>
       )}
 
+      {shouldRenderEmptyState && <p aria-live="polite">No results found</p>}
+
       {shouldRenderList && (
         <section aria-label="Search results">
           <h2 className="sr-only">Results</h2>
           <ShowList shows={data.map((result) => result.show)} />
+          {/* ** Assuming a logic from API, the next Pagination logic is proposed, more details in DECISIONS.md */}
+          <Pagination
+            currentPage={1}
+            isPreviousDisabled={true}
+            isNextDisabled={true}
+            onNext={() => console.log("Next clicked")}
+            onPrevious={() => console.log("Previous clicked")}
+          />
         </section>
       )}
-
-      {shouldRenderEmptyState && <p aria-live="polite">No results found</p>}
     </section>
   );
 };
