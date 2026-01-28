@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useShowSearch, useDebouncedValue } from "../hooks";
 import { ShowList } from "../components";
 
-const SearchPage = () => {
+export const SearchPage = () => {
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebouncedValue(query, 300);
   const { data, isLoading, isError, error } = useShowSearch(debouncedQuery);
@@ -42,7 +42,7 @@ const SearchPage = () => {
       {shouldRenderList && (
         <section aria-label="Search results">
           <h2 className="sr-only">Results</h2>
-          <ShowList results={data} />
+          <ShowList shows={data.map((result) => result.show)} />
         </section>
       )}
 
@@ -50,5 +50,3 @@ const SearchPage = () => {
     </section>
   );
 };
-
-export default SearchPage;

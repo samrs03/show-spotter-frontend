@@ -6,7 +6,7 @@ interface ShowCardProps {
   show: Show;
 }
 
-const ShowCard = ({ show }: ShowCardProps) => {
+export const ShowCard = ({ show }: ShowCardProps) => {
   const { toggleFavorite, isFavorite } = useFavorites();
   const favorited = isFavorite(show.id);
 
@@ -65,5 +65,3 @@ const ShowCard = ({ show }: ShowCardProps) => {
     </article>
   );
 };
-
-export default ShowCard;

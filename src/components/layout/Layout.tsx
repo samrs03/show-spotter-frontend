@@ -1,6 +1,6 @@
 import { Link, Outlet } from "react-router-dom";
 
-const Layout = () => {
+export const Layout = () => {
   return (
     <>
       <header className="bg-white shadow">
@@ -31,5 +31,3 @@ const Layout = () => {
     </>
   );
 };
-
-export default Layout;
