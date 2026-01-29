@@ -1,12 +1,12 @@
 import { useShowSearch, useDebouncedValue } from "../hooks";
-import { Pagination, ShowList } from "../components";
+import { Loader, Pagination, ShowList } from "../components";
 import { useSearchParams } from "react-router-dom";
 
 export const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams("");
   const query = searchParams.get("q") ?? "";
   const debouncedQuery = useDebouncedValue(query, 500);
-  const { data, isLoading, isError, error } = useShowSearch(debouncedQuery);
+  const { data, isLoading } = useShowSearch(debouncedQuery);
   const shouldRenderList = data && data.length > 0;
   const shouldRenderEmptyState = data && data.length === 0;
 
@@ -36,13 +36,7 @@ export const SearchPage = () => {
         </search>
       </div>
 
-      {isLoading && <p aria-live="polite">Loading...</p>}
-
-      {isError && (
-        <p className="text-red-600" role="alert">
-          Error: {error.message}
-        </p>
-      )}
+      {isLoading && <Loader />}
 
       {shouldRenderEmptyState && <p aria-live="polite">No results found</p>}
 

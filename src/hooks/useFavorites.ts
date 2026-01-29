@@ -1,5 +1,5 @@
-import { useFavoritesStore } from "../store/favoritesStore";
-import type { Show } from "../schemas/show";
+import { useFavoritesStore } from "../store";
+import type { Show } from "../schemas";
 
 export const useFavorites = () => {
   const { favorites, addFavorite, removeFavorite, isFavorite } =

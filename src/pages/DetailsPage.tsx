@@ -1,27 +1,34 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useShowDetails, useFavorites } from "../hooks";
+import { Loader } from "../components";
 
 export const DetailsPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const showId = Number(id);
-  const { data: show, isLoading, isError, error } = useShowDetails(showId);
+  const { data: show, isLoading } = useShowDetails(showId);
   const { toggleFavorite, isFavorite } = useFavorites();
 
   if (isLoading) {
-    return <p aria-live="polite">Loading...</p>;
+    return <Loader />;
   }
 
-  if (isError) {
-    return (
-      <p className="text-red-600" role="alert">
-        Error: {error.message}
-      </p>
-    );
-  }
+  // ** Virtually impossible to fall into this case
+  // ** by the fact that the api is always going to return something on the ID search
+  // ** putting it here as a sagefugard for the typing
 
   if (!show) {
-    return <p>Show not found</p>;
+    return (
+      <section className="text-center py-12">
+        <h1 className="text-2xl font-bold mb-4">Show not found</h1>
+        <button
+          onClick={() => navigate("/")}
+          className="text-blue-600 hover:underline"
+        >
+          Back to search
+        </button>
+      </section>
+    );
   }
 
   const favorited = isFavorite(show.id);
