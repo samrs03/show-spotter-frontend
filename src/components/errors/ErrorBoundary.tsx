@@ -4,7 +4,7 @@ import {
 } from "react-error-boundary";
 import { useRouteError } from "react-router-dom";
 
-const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => {
+export const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => {
   const errorMessage =
     error instanceof Error ? error.message : "An unexpected error occurred";
 
@@ -29,7 +29,6 @@ const ErrorFallback = ({ error, resetErrorBoundary }: FallbackProps) => {
   );
 };
 
-// Para usar como errorElement en React Router
 export const RouteErrorBoundary = () => {
   const error = useRouteError();
   const errorMessage =
@@ -56,7 +55,6 @@ export const RouteErrorBoundary = () => {
   );
 };
 
-// Para usar como wrapper en main.tsx
 interface ErrorBoundaryProps {
   children: React.ReactNode;
 }

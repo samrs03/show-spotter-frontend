@@ -49,6 +49,7 @@ export const SearchPage = () => {
             currentPage={1}
             isPreviousDisabled={true}
             isNextDisabled={true}
+            // Next lines are excluded from tests, since the buttons are disabled
             onNext={() => console.log("Next clicked")}
             onPrevious={() => console.log("Previous clicked")}
           />
