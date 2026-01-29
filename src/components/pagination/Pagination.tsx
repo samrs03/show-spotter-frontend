@@ -22,20 +22,18 @@ export const Pagination = ({
         onClick={onPrevious}
         disabled={isPreviousDisabled}
         aria-label="Go to previous page"
-        className="px-4 py-2 rounded bg-white border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-4 py-2 rounded surface border border-gray-300 dark:border-gray-600 hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         ← Previous
       </button>
 
-      <span aria-live="polite" className="text-sm text-gray-600">
-        Page {currentPage}
-      </span>
+      <span className="text-sm text-secondary">Page {currentPage}</span>
 
       <button
         onClick={onNext}
         disabled={isNextDisabled}
         aria-label="Go to next page"
-        className="px-4 py-2 rounded bg-white border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-4 py-2 rounded surface border border-gray-300 dark:border-gray-600 hover:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Next →
       </button>

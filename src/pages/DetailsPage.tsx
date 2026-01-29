@@ -15,7 +15,7 @@ export const DetailsPage = () => {
 
   // ** Virtually impossible to fall into this case
   // ** by the fact that the api is always going to return something on the ID search
-  // ** putting it here as a sagefugard for the typing
+  // ** putting it here as a safeguard for the typing
 
   if (!show) {
     return (
@@ -25,7 +25,7 @@ export const DetailsPage = () => {
           onClick={() => navigate("/")}
           className="text-blue-600 hover:underline"
         >
-          Back to search
+          ← Back
         </button>
       </section>
     );
@@ -40,13 +40,13 @@ export const DetailsPage = () => {
           onClick={() => navigate(-1)}
           className="text-blue-600 hover:underline mb-4 inline-block"
         >
-          ← Back to search
+          ← Back
         </button>
       </nav>
 
-      <article className="bg-white rounded-lg shadow overflow-hidden mt-4">
+      <article className="surface rounded-lg overflow-hidden mt-4">
         <div className="md:flex">
-          <div className="md:w-80 shrink-0 flex items-center bg-white p-4">
+          <div className="md:w-80 shrink-0 flex items-center p-4">
             {show.image ? (
               <img
                 src={show.image.original}
@@ -54,8 +54,8 @@ export const DetailsPage = () => {
                 className="w-full h-full object-contain rounded-lg"
               />
             ) : (
-              <div className="w-full h-96 bg-gray-200 flex items-center justify-center rounded-lg">
-                <span className="text-gray-500">No image</span>
+              <div className="w-full h-96 bg-gray-200 dark:bg-gray-700 flex items-center justify-center rounded-lg">
+                <span className="text-secondary">No image</span>
               </div>
             )}
           </div>
@@ -72,12 +72,12 @@ export const DetailsPage = () => {
                     ? `Remove ${show.name} from favorites`
                     : `Add ${show.name} to favorites`
                 }
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                className="p-2 hover:opacity-80 rounded-full transition-opacity"
               >
                 {favorited ? (
                   <span className="text-red-500 text-2xl">♥</span>
                 ) : (
-                  <span className="text-gray-400 text-2xl">♡</span>
+                  <span className="text-2xl">♡</span>
                 )}
               </button>
             </header>
@@ -125,7 +125,7 @@ export const DetailsPage = () => {
                   Summary
                 </h2>
                 <div
-                  className="text-gray-700"
+                  className="text-secondary"
                   dangerouslySetInnerHTML={{ __html: show.summary }}
                 />
               </section>
